@@ -1,0 +1,5 @@
+videos/
+guide/
+.claude/
+*.pdf
+assets/audio/*.m4a

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Darkroom — Portfolio</title>
+  <meta name="description" content="The Darkroom: a cinematic 3D portfolio where ideas develop into real experiences." />
+  <meta name="theme-color" content="#070303" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ LOADER: a photo developing ============ -->
+  <div id="loader" aria-live="polite">
+    <div class="loader-print">
+      <img src="assets/poster/01-light.jpg" alt="" id="loaderImg" />
+    </div>
+    <p class="loader-label">Developing<span class="ellipsis"></span></p>
+    <p class="loader-pct"><span id="loaderPct">0</span>%</p>
+  </div>
+
+  <!-- ============ FIXED STAGE (videos + overlays) ============ -->
+  <div id="stage">
+    <div class="frame" id="frame">
+      <video class="scene-video is-active" data-i="0" muted playsinline preload="auto" poster="assets/poster/01-light.jpg"></video>
+      <video class="scene-video" data-i="1" muted playsinline preload="auto" poster="assets/poster/02-develop.jpg"></video>
+      <video class="scene-video" data-i="2" muted playsinline preload="auto" poster="assets/poster/03-projects.jpg"></video>
+      <video class="scene-video" data-i="3" muted playsinline preload="auto" poster="assets/poster/04-about.jpg"></video>
+      <video class="scene-video" data-i="4" muted playsinline preload="auto" poster="assets/poster/05-skills.jpg"></video>
+      <video class="scene-video" data-i="5" muted playsinline preload="auto" poster="assets/poster/06-contact.jpg"></video>
+    </div>
+
+    <div class="vignette"></div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="dim" id="dim"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <!-- Text pinned to things inside the video (same box as the video, so it lines up on any screen).
+         data-from / data-to = scroll progress (0-1) inside that slide when the text shows. -->
+    <div class="frame overlay-frame">
+      <!-- Slide 3: a title above each photo while it develops -->
+      <div class="photo-label layer" data-slide="2" data-from="0.3"  data-to="0.86" style="left:22%"><b>01</b><strong></strong><span></span></div>
+      <div class="photo-label layer" data-slide="2" data-from="0.38" data-to="0.86" style="left:51.6%"><b>02</b><strong></strong><span></span></div>
+      <div class="photo-label layer" data-slide="2" data-from="0.46" data-to="0.86" style="left:78.5%"><b>03</b><strong></strong><span></span></div>
+
+      <!-- Slide 3: clickable photos -->
+      <div class="hotspots layer" data-slide="2" data-from="0.55">
+        <button class="hotspot" style="left:10.4%;top:34%;width:23.6%;height:50%" data-project="0" aria-label="Open project 1"></button>
+        <button class="hotspot" style="left:40.4%;top:36.5%;width:22.4%;height:47%" data-project="1" aria-label="Open project 2"></button>
+        <button class="hotspot" style="left:68.6%;top:33.5%;width:25%;height:49%" data-project="2" aria-label="Open project 3"></button>
+      </div>
+
+      <!-- Slide 4: a note comes and goes as each photo is pinned -->
+      <p class="note layer" data-slide="3" data-from="0.01" data-to="0.11" style="left:37%;top:30%;--r:-3deg">Chasing sunsets taught me patience.</p>
+      <p class="note layer" data-slide="3" data-from="0.11" data-to="0.19" style="left:41%;top:68%;--r:2deg">Fuelled by coffee &amp; good books.</p>
+      <p class="note layer" data-slide="3" data-from="0.2"  data-to="0.34" style="left:38%;top:63%;--r:-2deg">Behind the lens I learned to see the details.</p>
+      <p class="note layer" data-slide="3" data-from="0.36" data-to="0.46" style="left:58%;top:13%;--r:3deg">Late nights turning ideas into code.</p>
+      <p class="note layer" data-slide="3" data-from="0.47" data-to="0.57" style="left:41%;top:52%;--r:-3deg">Big views. Bigger goals.</p>
+      <p class="note layer" data-slide="3" data-from="0.59" data-to="0.76" style="left:61%;top:51%;--r:2deg">Music keeps my rhythm.</p>
+    </div>
+
+    <!-- ---------- Slide 1 : Intro (lines arrive as you scroll) ---------- -->
+    <section class="layer hero" data-slide="0" data-from="0">
+      <p class="eyebrow rv" data-slide="0" data-from="0">The Darkroom — a 3D portfolio</p>
+      <h1 class="hero-name rv" data-slide="0" data-from="0.15" id="heroName"></h1>
+      <p class="hero-role rv" data-slide="0" data-from="0.3" id="heroRole"></p>
+      <p class="hero-tag rv" data-slide="0" data-from="0.42" id="heroTag"></p>
+      <p class="hero-quote rv" data-slide="0" data-from="0.6">Every great idea starts in the dark. <span>Keep scrolling, it's developing.</span></p>
+    </section>
+
+    <!-- ---------- Slide 2 : Developing ---------- -->
+    <section class="layer dev-lines" data-slide="1" data-from="0" data-to="0.5">
+      <p class="big-line rv" data-slide="1" data-from="0.04" data-to="0.5">Every project starts as a <em>blank sheet.</em></p>
+      <p class="big-line rv" data-slide="1" data-from="0.2" data-to="0.5">Then I develop it, <em>layer by layer.</em></p>
+    </section>
+    <section class="layer panel featured" data-slide="1" data-from="0.52">
+      <p class="eyebrow rv" data-slide="1" data-from="0.54">Developing an idea · Featured</p>
+      <h2 class="rv" data-slide="1" data-from="0.6" id="featTitle"></h2>
+      <p class="muted rv" data-slide="1" data-from="0.66" id="featDesc"></p>
+      <ul class="tags rv" data-slide="1" data-from="0.72" id="featTags"></ul>
+      <button class="btn rv" data-slide="1" data-from="0.78" id="featBtn">View project <span>→</span></button>
+    </section>
+
+    <!-- ---------- Slide 3 : Projects ---------- -->
+    <section class="layer work-head" data-slide="2" data-from="0.88">
+      <p class="eyebrow">Selected work</p>
+      <h2>Fresh prints, <span class="marker">just developed</span></h2>
+      <p class="muted small">Click a photo to open the project.</p>
+    </section>
+
+    <!-- ---------- Slide 4 : About ---------- -->
+    <section class="layer panel about" data-slide="3" data-from="0.8">
+      <p class="eyebrow">About me</p>
+      <h2>The story so far</h2>
+      <p class="muted" id="aboutText"></p>
+      <ul class="chips" id="aboutChips"></ul>
+      <div class="stats" id="aboutStats"></div>
+    </section>
+
+    <!-- ---------- Slide 5 : Skills ---------- -->
+    <section class="layer panel skills" data-slide="4" data-from="0.08">
+      <p class="eyebrow">My skills</p>
+      <h2>Tools I develop ideas with</h2>
+      <div class="skill-track"><div class="skill-list" id="skillList"></div></div>
+    </section>
+
+    <!-- ---------- Slide 6 : Contact ---------- -->
+    <section class="layer contact" data-slide="5" data-from="0.6">
+      <div class="print">
+        <p class="eyebrow dark">Let's capture the next one</p>
+        <h2>Contact</h2>
+        <form id="contactForm" novalidate>
+          <label>Name<input name="name" type="text" autocomplete="name" /></label>
+          <label>Email<input name="email" type="email" autocomplete="email" /></label>
+          <label>Message<textarea name="message" rows="3"></textarea></label>
+          <p class="form-error" id="formError" role="alert"></p>
+          <button class="btn red" type="submit">Send message <span>→</span></button>
+        </form>
+        <div class="socials" id="socials"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ UI chrome ============ -->
+  <header class="topbar">
+    <a href="#s0" class="logo" data-go="0"><span class="logo-dot"></span><span id="logoName">Darkroom</span></a>
+    <div class="top-actions">
+      <button class="btn ghost sound" id="soundBtn" aria-pressed="false"><span class="bars"><i></i><i></i><i></i></span><span class="lbl">Sound off</span></button>
+      <button class="btn ghost" data-go="5">Let's talk</button>
+    </div>
+  </header>
+
+  <div id="torch" aria-hidden="true"></div>
+
+  <!-- project modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-img"><img id="mImg" alt="" /></div>
+      <div class="modal-body">
+        <p class="eyebrow" id="mType"></p>
+        <h3 id="mTitle"></h3>
+        <p class="muted" id="mDesc"></p>
+        <ul class="tags" id="mTags"></ul>
+        <a class="btn red" id="mLink" target="_blank" rel="noopener">Visit live site <span>→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCROLL TRACK (drives the videos) ============ -->
+  <main id="track">
+    <div class="scene" id="s0"></div>
+    <div class="scene" id="s1"></div>
+    <div class="scene" id="s2"></div>
+    <div class="scene" id="s3"></div>
+    <div class="scene" id="s4"></div>
+    <div class="scene" id="s5"></div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
